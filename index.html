@@ -6,89 +6,41 @@
     <title>For Poojitha ❤️</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
-        :root {
-            --pink: #ff4d6d;
-            --dark-pink: #c9184a;
-            --cream: #fff0f3;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--cream);
-            color: #590d22;
-            text-align: center;
-        }
-
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        h1 { font-size: 2.5rem; color: var(--dark-pink); }
-        
-        /* Message box for the teasing text */
-        #teaseMessage {
-            height: 30px;
-            font-weight: bold;
-            color: var(--dark-pink);
-            margin-bottom: 20px;
-            font-size: 1.2rem;
-        }
-
-        .btn-container {
-            position: relative;
-            height: 100px;
-            width: 100%;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-
-        .btn {
-            padding: 15px 35px;
-            font-size: 1.2rem;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-weight: bold;
-        }
-
-        #yesBtn { background-color: #2ecc71; color: white; margin-right: 10px; }
+        :root { --pink: #ff4d6d; --dark-pink: #c9184a; --cream: #fff0f3; }
+        body { margin: 0; font-family: 'Georgia', serif; background-color: var(--cream); color: #590d22; text-align: center; overflow-x: hidden; }
+        .container { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .main-photo { width: 85%; max-width: 320px; border: 12px solid white; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border-radius: 5px; margin-bottom: 20px; transform: rotate(-2deg); }
+        h1 { font-size: 2.2rem; color: var(--dark-pink); margin: 10px 0; }
+        .special-quote { font-style: italic; font-size: 1.4rem; color: #800f2f; margin-bottom: 30px; line-height: 1.4; }
+        #teaseMessage { height: 40px; font-weight: bold; color: var(--dark-pink); margin-bottom: 15px; font-size: 1.1rem; }
+        .btn-container { position: relative; height: 120px; width: 100%; max-width: 400px; }
+        .btn { padding: 15px 35px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
+        #yesBtn { background-color: #2ecc71; color: white; box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3); }
         #noBtn { background-color: var(--pink); color: white; position: absolute; }
-
         .hidden { display: none; }
-        
-        .success-content img {
-            width: 250px;
-            border-radius: 15px;
-            margin-top: 20px;
-        }
+        #successPage img { width: 250px; border-radius: 20px; margin-top: 20px; }
     </style>
 </head>
 <body>
 
-    <div class="hero" id="mainCard">
-        <h1 id="question">Will you be my Valentine, POOJIGTA? 💍</h1>
+    <div class="container" id="mainCard">
+        <img src="us.jpg" alt="Poojitha" class="main-photo">
+        
+        <h1>POOJIGTA...</h1>
+        <p class="special-quote">"Be my season, be Hot and be cold!"</p>
         
         <div id="teaseMessage"></div>
 
         <div class="btn-container">
-            <button id="yesBtn" class="btn" onclick="celebrate()">YES</button>
+            <button id="yesBtn" class="btn" onclick="celebrate()">YES!</button>
             <button id="noBtn" class="btn" onmouseover="handleNo()" onclick="handleNo()">No</button>
         </div>
     </div>
 
     <div id="successPage" class="hidden">
-        <h1 style="margin-top: 100px;">YAYYY! I LOVE YOU! ❤️</h1>
-        <p>Bangaaram ra nuvvu! See you on Feb 14th!</p>
-        <div class="success-content">
-            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp4Z3R5ZndyeXN6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJbxUyvAAt9GQ6U/giphy.gif" alt="Happy Dance">
-        </div>
+        <h1 style="margin-top: 50px;">SHE SAID YES! 💍</h1>
+        <p style="font-size: 1.5rem;">Bangaaram ra nuvvu! ❤️</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp4Z3R5ZndyeXN6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJbxUyvAAt9GQ6U/giphy.gif" alt="Hearts">
     </div>
 
     <script>
@@ -96,45 +48,29 @@
             "Are you sure bubu thalli?",
             "Bangaaram ra nuvvu, rethink please!",
             "Bebu thalli, okasari alochinchu...",
-            "POOJIGTA... don't do this!",
-            "MUSUKONI YES KOTTU! 😂",
-            "Enti comedy aa? Click YES!",
-            "I'm not letting you click No!"
+            "MUSUKONI YES KOTTU! 😂"
         ];
-
         let phraseIndex = 0;
 
         function handleNo() {
             const noBtn = document.getElementById('noBtn');
             const tease = document.getElementById('teaseMessage');
-
-            // 1. Change the text teasingly
             tease.innerText = phrases[phraseIndex];
             phraseIndex = (phraseIndex + 1) % phrases.length;
 
-            // 2. Make the "Yes" button grow slightly bigger each time
             const yesBtn = document.getElementById('yesBtn');
             const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
-            yesBtn.style.fontSize = (currentSize + 2) + "px";
-            yesBtn.style.padding = (currentSize + 5) + "px " + (currentSize * 2) + "px";
+            yesBtn.style.fontSize = (currentSize + 3) + "px";
 
-            // 3. Move the "No" button randomly
             const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
             const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
-            
             noBtn.style.position = 'fixed';
             noBtn.style.left = x + 'px';
             noBtn.style.top = y + 'px';
         }
 
         function celebrate() {
-            // Confetti effect
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                origin: { y: 0.6 }
-            });
-
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
             document.getElementById('mainCard').classList.add('hidden');
             document.getElementById('successPage').classList.remove('hidden');
         }
